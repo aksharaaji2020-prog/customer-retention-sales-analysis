@@ -51,6 +51,36 @@ The SQL analysis covers:
 - Window functions such as `RANK()` and `LAG()`
 - Monthly revenue growth analysis
 - High-value customer identification
+  
+  📈 Statistical Analysis
+
+Statistical techniques were applied to analyse order values and explore relationships between delivery time and customer ratings.
+
+1. Descriptive Statistics
+
+The following measures were calculated for order values:
+
+- Count
+- Mean
+- Median
+- Mode
+- Minimum and Maximum
+- Range
+- Variance
+- Standard Deviation
+
+2. Quartile and Outlier Analysis
+
+- Calculated the first quartile (Q1) and third quartile (Q3).
+- Calculated the Interquartile Range (IQR).
+- Applied the 1.5 × IQR method to identify potential high-value orders.
+- Used conditional formatting to highlight potential outliers.
+
+3. Correlation Analysis
+
+Correlation was calculated between delivery time and customer ratings.
+
+The correlation coefficient was -0.1551, indicating a very weak negative linear relationship between delivery time and customer ratings in the dataset. This suggests that longer delivery times are slightly associated with lower ratings, although the relationship is weak and does not establish causation.
 
 ## 📁 Project Files
 
