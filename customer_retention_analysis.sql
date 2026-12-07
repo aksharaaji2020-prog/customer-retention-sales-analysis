@@ -184,35 +184,7 @@ SELECT
     LAG(revenue) OVER (ORDER BY order_month) AS previous_month_revenue
 FROM monthly_revenue
 ORDER BY order_month;
-
--- 21. Monthly revenue growth percentage
-WITH monthly_revenue AS (
-    SELECT
-        DATE_FORMAT(Order_Date, '%Y-%m') AS order_month,
-        SUM(Order_Value) AS revenue
-    FROM orders
-    GROUP BY DATE_FORMAT(Order_Date, '%Y-%m')
-),
-revenue_with_previous AS (
-    SELECT
-        order_month,
-        revenue,
-        LAG(revenue) OVER (ORDER BY order_month) AS previous_month_revenue
-    FROM monthly_revenue
-)
-SELECT
-    order_month,
-    revenue,
-    previous_month_revenue,
-    ROUND(
-        (revenue - previous_month_revenue)
-        / NULLIF(previous_month_revenue, 0) * 100,
-        2
-    ) AS growth_percentage
-FROM revenue_with_previous
-ORDER BY order_month;
-
--- 22. Products generating above-average revenue
+-- 21. Products generating above-average revenue
 WITH product_revenue AS (
     SELECT
         Product,
